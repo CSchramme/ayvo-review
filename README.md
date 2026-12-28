@@ -1,6 +1,6 @@
 # AYVO Jahresrückblick
 
-Der Jahresrückblick als Website: Beim Scrollen läuft der Film ab, mit dem Originalton im Takt.
+Der Jahresrückblick als Website: Nach einem Tipp auf „Starten“ (den verlangen Browser für den Ton) läuft alles von selbst, immer im Originaltempo und synchron zum Ton. Scrollen ist nicht nötig und ändert nichts. Anhalten geht über den Pause-Knopf oder die Leertaste. Der Ton ist standardmäßig an und lässt sich oben rechts ausschalten.
 
 ## Texte und Zahlen ändern
 
@@ -31,7 +31,7 @@ Danach http://localhost:8000 öffnen. Für GitHub Pages reicht „Deploy from a 
 
 - `buehne.js`: Regie, alle Szenen, Texte, Bedienung
 - `wuerfel.js`: Kalender, Leute-Feld und Display in 3D (three.js)
-- `ton.js`: Ton, der dem Scrollen folgt
+- `ton.js`: Ton, gleichzeitig die Uhr des Films
 - `f/`: Bildfolgen für TikToks (`r…`) und Hausbau (`h…`), je vier Bilder pro Datei, 20 Bilder pro Sekunde
 
 Verwendet: three.js (MIT), Inter (SIL OFL), Lucide-Icons (ISC).

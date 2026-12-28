@@ -2,10 +2,9 @@
 :root{color-scheme:dark;--blau:#5b9bff;--tinte:#0a0c12;--hell:#f4f4f6}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{background:#000}
-body{background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;font-variation-settings:"opsz" 32;overflow-x:clip;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
-#lauf{position:relative;width:1px;pointer-events:none}
-#stage{position:fixed;inset:0;height:100vh;height:100lvh;overflow:hidden;background:#000;contain:strict}
+html{background:#000;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;font-variation-settings:"opsz" 32;overflow:hidden;height:100%;-webkit-font-smoothing:antialiased;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden;background:#000;contain:strict;touch-action:none}
 #stage>canvas,.szene,.bg{position:absolute;inset:0;width:100%;height:100%}
 #welt{position:absolute;left:0;top:0;transform-origin:0 0}
 .szene{display:none}
@@ -37,7 +36,6 @@ body{background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;font-vari
 button:focus-visible,input:focus-visible{outline:3px solid var(--blau);outline-offset:3px}
 #start{position:fixed;left:50%;bottom:calc(7vh + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;justify-items:center;gap:12px;transition:opacity .35s;text-align:center;width:max-content;max-width:92vw}
 #start button{font:750 18px/1 Inter,sans-serif;letter-spacing:-.02em;color:var(--tinte);background:var(--blau);border:0;border-radius:40px;padding:0 28px;height:58px;cursor:pointer;display:flex;gap:11px;align-items:center;box-shadow:0 10px 40px #0009}
-#start span{font-size:15px;font-weight:600;letter-spacing:-.01em;color:#fff;background:#0a0c12d9;border-radius:20px;padding:8px 15px}
 #start.weg{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 #daten{position:fixed;inset:0;background:#0a0c12f5;color:#fff;overflow:auto;overscroll-behavior:contain;padding:max(20px,env(safe-area-inset-top,0px)) 16px 110px;font-variation-settings:"opsz" 16}
 #daten[hidden]{display:none}

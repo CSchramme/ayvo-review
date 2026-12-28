@@ -1,9 +1,9 @@
-// Regie: Scrollposition -> Filmzeit (0–62 s) -> jede Szene zeichnet genau diesen Moment.
+// Regie: Der Film läuft im festen Tempo von selbst. Filmzeit (0–62 s) -> jede Szene zeichnet genau diesen Moment.
 // Texte und Zahlen stehen in daten.json.
 (async () => {
-const $ = id => document.getElementById(id), DAUER = 62, TEMPO = .42;   // 1 Filmsekunde = 42 % Bildschirmhöhe
+const $ = id => document.getElementById(id), DAUER = 62;
 const bild = (n, s = 22, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
-$('losTon').innerHTML = bild('volume-2', 22, 2.4) + '<span style="all:unset">Mit Ton starten</span>'; $('kFilm').innerHTML = bild('play'); $('kTon').innerHTML = bild('volume-x'); $('kDaten').innerHTML = bild('pencil', 20);
+$('losTon').innerHTML = bild('volume-2', 22, 2.4) + '<span style="all:unset">Starten</span>'; $('kFilm').innerHTML = bild('play'); $('kTon').innerHTML = bild('volume-2'); $('kDaten').innerHTML = bild('pencil', 20);
 
 let D = await fetch('daten.json', { cache: 'no-cache' }).then(r => r.json());
 await Promise.race([Promise.all([document.fonts.load('870 100px Inter'), document.fonts.load('850 100px Inter')]), new Promise(r => setTimeout(r, 4000))]);
@@ -198,44 +198,46 @@ function bauen() {
 let altB = 0, altH = 0;
 function groesse(zwang) {
   const w = innerWidth, h = stage.offsetHeight; if (!zwang && w === altB && Math.abs(h - altH) < 2) return;
-  const t = altB ? zeitScroll() : 0; altB = w; altH = h; W = w; H = h; P = W < H; s = P ? W / 1080 : Math.min(W / 1920, H / 1080); vw = W / s; vh = H / s;
+  altB = w; altH = h; W = w; H = h; P = W < H; s = P ? W / 1080 : Math.min(W / 1920, H / 1080); vw = W / s; vh = H / s;
   welt.style.width = vw + 'px'; welt.style.height = vh + 'px'; welt.style.transform = `scale(${s})`;
   const d = Math.min(devicePixelRatio || 1, 2); film.width = Math.min(W * d, 1920); film.height = film.width * H / W; letztes = '';
-  wurf && wurf.groesse(W, H, d); $('lauf').style.height = DAUER * H * TEMPO + innerHeight + 'px'; bauen(); aktiv = null; if (!zwang && t) scrollTo(0, t * H * TEMPO); neu = true;
+  wurf && wurf.groesse(W, H, d); bauen(); aktiv = null; neu = true;
 }
-const zeitScroll = () => Z.k(scrollY / (altH * TEMPO), 0, DAUER);
 
 /* ---------- Takt ---------- */
-let T = 0, aktiv = null, frei = false, freiAb = 0, freiVon = 0, uhr = 0, still = 0, u = 0, letzteT = -1, erw = -1;
+let T = 0, aktiv = null, frei = false, uhr = 0, still = 0, u = 0, letzteT = -1;
 const wenig = matchMedia('(prefers-reduced-motion:reduce)').matches;
 function zeichne(t) {
   let z = Sz.find(q => t >= q.von && t < q.bis) || Sz[Sz.length - 1];
   if (z !== aktiv) { if (aktiv) aktiv.e.style.display = 'none'; z.e.style.display = 'block'; aktiv = z; bg.style.background = GR[z.grund]; gl.style.display = z.ebene === 'gl' || z.ebene === 'vorn' ? 'block' : 'none'; film.style.display = z.ebene === 'film' ? 'block' : 'none'; gl.style.zIndex = z.ebene === 'vorn' ? 2 : 0; welt.style.zIndex = 1; letztes = '' }
   z.z(t, u);
 }
+// Der Film läuft immer im Originaltempo. Wischen, Mausrad und Pfeiltasten ändern daran nichts.
 function frame(ms) {
-  requestAnimationFrame(frame); const dt = Math.min(.1, (ms - uhr) / 1000 || 0); uhr = ms; if (document.hidden) return;
-  let ziel;
+  requestAnimationFrame(frame); const dt = Math.max(0, (ms - uhr) / 1000 || 0); uhr = ms; if (document.hidden) return;
   if (frei) {
-    const k = Ton.an && Ton.frei ? Ton.uhr() : null; ziel = k ?? freiVon + (ms - freiAb) / 1000; if (k != null) { freiVon = k; freiAb = ms }
-    if (ziel >= DAUER - .05) { ziel = DAUER; stoppen() } T = ziel; erw = Math.round(T * altH * TEMPO); scrollTo(0, erw);
-  } else { ziel = zeitScroll(); const d = ziel - T; T = Math.abs(d) > 9 || wenig ? ziel : T + d * (1 - Math.exp(-dt * 11)); if (Math.abs(ziel - T) < .002) T = ziel }
-  const bewegt = Math.abs(T - letzteT) > .0015; still = bewegt ? 0 : still + dt; if (!wenig && !frei) u += dt * Z.k(still * 3) ;
-  Ton.takt(T, bewegt, frei);
+    let z = T + Math.min(dt, .25);
+    if (Ton.bereit()) { if (Ton.jetzt) { const k = Ton.uhr(); if (Math.abs(k - z) < .3) z = Math.max(T, k); else Ton.spiele(z) } else Ton.spiele(z) }
+    T = Math.min(DAUER, z); if (T >= DAUER) stoppen();
+  }
+  const bewegt = T !== letzteT; still = bewegt ? 0 : still + dt; if (!wenig && !frei) u += Math.min(dt, .1) * Z.k(still * 3);
   if (bewegt || neu || (!wenig && still < 90)) { neu = false; zeichne(T); $('balken').style.transform = `scaleX(${T / DAUER})` }
-  letzteT = T; $('knoepfe').classList.toggle('ruhig', T > .4 && still < 1.2); if (T > 1.4) $('start').classList.add('weg');
+  letzteT = T; $('knoepfe').classList.toggle('ruhig', frei);
 }
 
 /* ---------- Bedienung ---------- */
 const zeigTon = () => { $('kTon').innerHTML = bild(Ton.an ? 'volume-2' : 'volume-x'); $('kTon').setAttribute('aria-label', Ton.an ? 'Ton ausschalten' : 'Ton einschalten') };
 async function tonAn() { try { const p = Ton.start(); zeigTon(); await p } catch (e) { console.warn('Ton', e) } zeigTon() }
-$('losTon').onclick = async () => { await tonAn(); $('losTon').lastChild.textContent = Ton.an ? 'Ton läuft' : 'Ton nicht verfügbar'; setTimeout(() => $('start').classList.add('weg'), 1800) };
-$('kTon').onclick = () => { if (Ton.an) { Ton.aus(); Ton.frei = false; zeigTon() } else tonAn() };
-function starten() { if (T >= DAUER - .3) { T = 0; scrollTo(0, 0) } frei = true; freiVon = T; freiAb = performance.now(); $('kFilm').innerHTML = bild('pause'); $('kFilm').setAttribute('aria-label', 'Anhalten'); $('start').classList.add('weg') }
-function stoppen() { if (!frei) return; frei = false; $('kFilm').innerHTML = bild(T >= DAUER - .3 ? 'rotate-ccw' : 'play'); $('kFilm').setAttribute('aria-label', 'Von selbst abspielen') }
-$('kFilm').onclick = () => frei ? stoppen() : starten();
-for (const e of ['wheel', 'touchmove']) addEventListener(e, () => stoppen(), { passive: true });
-addEventListener('keydown', e => { if (!$('daten').hidden || e.target.closest('input,button')) return; if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) stoppen() });
+function starten() { if (T >= DAUER) T = 0; frei = true; u = 0; $('kFilm').innerHTML = bild('pause'); $('kFilm').setAttribute('aria-label', 'Anhalten'); $('start').classList.add('weg') }
+function stoppen() { if (!frei) return; frei = false; if (T < DAUER) Ton.stopp(); else Ton.jetzt = null; $('kFilm').innerHTML = bild(T >= DAUER ? 'rotate-ccw' : 'play'); $('kFilm').setAttribute('aria-label', T >= DAUER ? 'Noch einmal ansehen' : 'Weiter abspielen') }
+// Der Ton ist standardmäßig an. Browser erlauben ihn erst nach einem Tippen, deshalb genügt zum Start ein Tipp irgendwo.
+let begonnen = false;
+async function los() { if (begonnen) return; begonnen = true; if (Ton.an !== null) { $('losTon').lastChild.textContent = 'Lädt …'; await Promise.race([tonAn(), new Promise(r => setTimeout(r, 8000))]) } starten() }
+$('losTon').onclick = los; stage.onclick = los;
+$('kTon').onclick = () => { if (Ton.an) { Ton.aus(); zeigTon(); if (!begonnen) Ton.an = null } else tonAn() };
+const umschalten = () => !begonnen ? los() : frei ? stoppen() : starten();
+$('kFilm').onclick = umschalten;
+addEventListener('keydown', e => { if (e.key === ' ' && $('daten').hidden && !e.target.closest('input,button')) { e.preventDefault(); umschalten() } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { stoppen(); Ton.ctx && Ton.ctx.suspend() } else if (Ton.an) Ton.ctx.resume() });
 addEventListener('resize', () => groesse());
 
@@ -258,10 +260,12 @@ $('kDaten').onclick = editor; if (location.hash === '#daten') { $('kDaten').hidd
 if (window.claude && claude.use) (async () => { const [us, ar] = await Promise.all([claude.use('user'), claude.use('artifact')]); if (us && ar && await us.isOwner()) { kunst = ar; $('kDaten').hidden = false } })().catch(() => { });
 
 /* ---------- Los ---------- */
-history.scrollRestoration = 'manual'; groesse(true); if (!location.hash) scrollTo(0, 0); T = zeitScroll();
+groesse(true);
 window.__film = t => { T = t; u = 0; zeichne(t) };                       // zum Prüfen einzelner Momente
 if (!/[?&]pruefen/.test(location.search)) requestAnimationFrame(frame);
 setTimeout(() => { wurf && wurf.vor(); aktiv = null; neu = true }, 300);
+// Ton schon laden. Erlaubt der Browser ihn ohne Tippen, startet der Film sofort von selbst.
+if (!/[?&]pruefen/.test(location.search)) { Ton.start().catch(() => { }); setTimeout(() => { if (Ton.ctx && Ton.ctx.state === 'running' && $('daten').hidden && !document.hidden) los() }, 1200) }
 // Filmbilder im Hintergrund: erst grob, dann fein
 for (const st of [16, 8, 4]) for (const k of ['r', 'h']) for (let i = 0; i < FILM[k].n; i += st) holen(name(k, i));
 for (const n of ['shop', 'crea', 'web']) new Image().src = `bilder/${n}.webp`;

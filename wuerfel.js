@@ -1,5 +1,5 @@
 // 3D-Teil: Kalenderfeld, Leute-Feld und das drehende Display (three.js).
-// Alles ist eine reine Funktion der Filmzeit t (Sekunden), die vom Scrollen kommt.
+// Alles ist eine reine Funktion der Filmzeit t (Sekunden), die im festen Tempo läuft.
 const Z = {
   k: (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)),
   mix: (a, b, p) => a + (b - a) * p,
