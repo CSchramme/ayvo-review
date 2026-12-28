@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>AYVO Jahresrückblick</title>
+<meta name="claude:search" content="Scroll-Website: der AYVO Jahresrückblick 2026 als Film, den man mit dem Scrollen abspielt. 3D-Kalender aus Würfeln, Geist-Maskottchen, Smart-Home-Display, Hausbau und Neujahrsgruß, mit Musik im Takt. Scrollytelling, Year in Review.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Der AYVO Jahresrückblick zum Scrollen, mit Ton.">
+<link rel="icon" href="bilder/geist.webp">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="lauf"></div>
+<div id="stage" aria-hidden="true">
+  <div class="bg" id="bg"></div>
+  <canvas id="film"></canvas>
+  <canvas id="gl"></canvas>
+  <div id="welt"></div>
+</div>
+<main class="nurleser" id="text"></main>
+<div id="balken"></div>
+<div id="start"><button id="losTon" type="button"></button><span>und dann scrollen</span></div>
+<div id="knoepfe">
+  <button id="kFilm" type="button" aria-label="Von selbst abspielen"></button>
+  <button id="kTon" type="button" aria-label="Ton einschalten"></button>
+  <button id="kDaten" type="button" aria-label="Daten ändern" hidden></button>
+</div>
+<div id="daten" hidden></div>
+<script src="lib/three.min.js"></script>
+<script src="icons.js"></script>
+<script src="wuerfel.js"></script>
+<script src="ton.js"></script>
+<script src="buehne.js"></script>
+</body>
+</html>

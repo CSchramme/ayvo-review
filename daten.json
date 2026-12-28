@@ -1,0 +1,41 @@
+{
+ "jahr": 2027,
+ "andereVor": "Andere hatten",
+ "andereTage": 365,
+ "wirVor": "Wir hatten",
+ "wirTage": 25,
+ "tageWort": "Tage.",
+ "tagWort": "TAG",
+ "kapitel": [
+  {"tag": 1, "zeile1": "Ein Discord.", "zeile2": "Sonst nichts."},
+  {"tag": 10, "zeile1": "Erstes", "zeile2": "TikTok."},
+  {"tag": 11, "zeile1": "Der Shop", "zeile2": "geht auf."},
+  {"tag": 14, "zeile1": "Eine Seite", "zeile2": "für Creator."},
+  {"tag": 20, "zeile1": "Neue", "zeile2": "Website."}
+ ],
+ "farbe1": "GRAPHIT",
+ "farbe2": "SAND",
+ "farbe3": "WEISS",
+ "marktTitel": "MARKETPLACE",
+ "apps": [
+  {"name": "Lichtwecker", "text": "Weckt dich mit langsam heller werdendem Licht.", "art": "Licht", "knopf": "Beispiel"},
+  {"name": "Stromblick", "text": "Zeigt, was gerade wie viel Strom braucht.", "art": "Energie", "knopf": "Beispiel"},
+  {"name": "Klimaplan", "text": "Heizt nur die Räume, in denen jemand ist.", "art": "Klima", "knopf": "Beispiel"},
+  {"name": "Urlaubsmodus", "text": "Schaltet Lichter so, als wäre jemand zu Hause.", "art": "Sicherheit", "knopf": "Beispiel"},
+  {"name": "Nachtblau", "text": "Ein ruhiges, dunkles Design für die Oberfläche.", "art": "Designs", "knopf": "Beispiel"},
+  {"name": "Müllkalender", "text": "Erinnert abends, welche Tonne raus muss.", "art": "Alltag", "knopf": "Beispiel"}
+ ],
+ "ideeVor": "Die Idee:",
+ "idee1": "Ayvo schon",
+ "idee2": "im Bauplan.",
+ "licht1": "Licht",
+ "licht2": "an.",
+ "leute": 370,
+ "leuteWort": "Leute.",
+ "leuteSatz": "Mehr, als das Jahr Tage hat.",
+ "feldSatz": "Ein Feld ist noch dunkel.",
+ "feldDatum": "1. Januar.",
+ "gruss": "Frohes neues Jahr.",
+ "marke": "AYVO",
+ "claim": "Dein Zuhause. Auf einen Blick."
+}
